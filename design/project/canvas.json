@@ -2,13 +2,23 @@
  "v": 3,
  "createdOnFiles": {
   "v": 1,
-  "at": "2026-12-22T08:51:04Z"
+  "at": "2026-12-22T09:36:18Z"
  },
  "title": "买菜刚刚好 · 预览图",
  "launch": {
-  "view": "canvas"
+  "view": "canvas",
+  "page": "v2"
  },
- "pages": [],
+ "pages": [
+  {
+   "id": "v2",
+   "name": "新动线"
+  },
+  {
+   "id": "v1",
+   "name": "第一版"
+  }
+ ],
  "boards": {
   "Import.dc.html": {
    "x": 0,
@@ -17,7 +27,8 @@
    "h": 844,
    "title": "1 收教程",
    "radius": 36,
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "v1"
   },
   "Pick.dc.html": {
    "x": 470,
@@ -26,7 +37,8 @@
    "h": 844,
    "title": "2 选想吃的（可以点）",
    "radius": 36,
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "v1"
   },
   "Match.dc.html": {
    "x": 940,
@@ -35,25 +47,28 @@
    "h": 844,
    "title": "3 食材分配",
    "radius": 36,
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "v1"
   },
-  "Main.dc.html": {
+  "V1Plan.dc.html": {
    "x": 1410,
    "y": 0,
    "w": 390,
    "h": 844,
    "title": "4 三天计划",
    "radius": 36,
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "v1"
   },
-  "Shop.dc.html": {
+  "V1Shop.dc.html": {
    "x": 1880,
    "y": 0,
    "w": 390,
    "h": 844,
    "title": "5 买菜清单（可以点）",
    "radius": 36,
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "v1"
   },
   "Recipe.dc.html": {
    "x": 2350,
@@ -62,24 +77,78 @@
    "h": 844,
    "title": "6 照着做",
    "radius": 36,
-   "is_interactive": true
+   "is_interactive": true,
+   "page": "v1"
+  },
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "1 选菜",
+   "radius": 36,
+   "is_interactive": true,
+   "page": "v2"
+  },
+  "Shop.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "2 买菜",
+   "radius": 36,
+   "is_interactive": true,
+   "page": "v2"
+  },
+  "Cook.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "3 做饭",
+   "radius": 36,
+   "is_interactive": true,
+   "page": "v2"
+  },
+  "Menu.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "我的菜单",
+   "radius": 36,
+   "is_interactive": true,
+   "page": "v2"
   }
  },
  "order": [
   "Main.dc.html",
+  "Shop.dc.html",
+  "Cook.dc.html",
+  "Menu.dc.html",
   "Import.dc.html",
   "Pick.dc.html",
   "Match.dc.html",
-  "Shop.dc.html",
+  "V1Plan.dc.html",
+  "V1Shop.dc.html",
   "Recipe.dc.html"
  ],
  "notes": {
+  "t2": {
+   "x": 0,
+   "y": -300,
+   "text": "主线只有三步，每屏一个按钮",
+   "kind": "title1",
+   "maxW": 1330,
+   "page": "v2"
+  },
   "t1": {
    "x": 0,
    "y": -300,
    "text": "从刷到教程，到 3 天刚好吃完",
    "kind": "title1",
-   "maxW": 2740
+   "maxW": 2740,
+   "page": "v1"
   }
  },
  "designSystems": []

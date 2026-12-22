@@ -36,3 +36,12 @@ dish('d_rousi','#7A3A1E',[(por,14),(pep,18),(por,8)],7)
 dish('d_tudousi','#E9C762',[(pot,26),(pep,8),(pot,8)],9)
 dish('d_yangcongdan','#EBC04E',[(egg,9),(oni,10),(egg,3),(ring,6)],11)
 dish('d_koumotang','#F0E0BC',[(mush,10),(por,6),(ring,12)],13,'#2C4A6B','#1C334D')
+# 新动线用到的
+w('tofu',sh+'<path d="M16 48l46-20 44 18v40l-46 22-44-20z" fill="#F7EFD9"/><path d="M60 68l46-22v40l-46 22z" fill="#D9CBA6"/><path d="M16 48l44 20v40L16 88z" fill="#EADFC2"/><path d="M30 48l30-13" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>')
+w('chives','<g fill="none" stroke-linecap="round" stroke-width="6">'+''.join(f'<path d="M{44+i*5} 106C{44+i*5} 74 {38+i*6} 44 {18+i*13} {16+abs(3-i)*4}" stroke="{["#1F6E38","#2F8F4E","#46A85A"][i%3]}"/>' for i in range(7))+'</g><rect x="36" y="76" width="46" height="9" rx="4" fill="#E0391F"/>')
+w('sprouts',sh+'<g fill="none" stroke-linecap="round">'+''.join(f'<path d="M{20+i*9} {92-(i%3)*6}c{4+i%2*8}-22 {-8+i%3*6}-34 {2+i%4*3}-52" stroke="{["#FFFFFF","#F1EAD6"][i%2]}" stroke-width="6"/><circle cx="{22+i*9+i%4*3}" cy="{38-(i%3)*6}" r="5" fill="#E9BE3A"/>' for i in range(9))+'</g><path d="M14 78h92l-10 26H24z" fill="#2C4A6B"/><path d="M80 78h26l-10 26H72z" fill="#1C334D"/>')
+tofu='<rect x="-9" y="-8" width="18" height="17" rx="3" fill="#D9CBA6"/><rect x="-9" y="-9" width="18" height="15" rx="3" fill="#FBF5E4"/>'
+spr=strip('#FFFFFF','#CFC5A8',28,4);chv=strip('#46A85A','#1F6E38',20,4.5)
+dish('d_doufu','#E8963A',[(egg,7),(tofu,7),(meat,6),(ring,10)],17,'#3A3733','#23211E')
+dish('d_douya','#D9CDA8',[(spr,18),(meat,7),(chv,12),(spr,6)],19)
+dish('d_jiucaidan','#E2B53C',[(egg,10),(chv,20),(egg,3)],23)

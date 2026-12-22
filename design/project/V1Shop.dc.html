@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>买菜清单</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+<style>
+body{margin:0}
+a{color:#C42D16}a:hover{color:#8F1F0E}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column; background: #FFFFFF; color: #1E1B16; font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 15px; line-height: 1.45">
+<div style="flex: 1; min-height: 0; overflow-y: auto">
+<div style="background: #FFD23F; padding: 24px 20px 18px; display: flex; flex-direction: column; gap: 10px">
+<h1 style="margin: 0; font-size: 30px; line-height: 1.15; font-weight: 900">照着买，不用估</h1>
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span>已放进篮子 {{done}} / 9 样</span><span>共约 <b style="font-size: 22px; font-weight: 900">¥92.5</b></span></div></div>
+<div style="padding: 6px 20px 16px">
+<sc-for list="{{items}}" as="i" hint-placeholder-count="9">
+<button type="button" onClick="{{i.toggle}}" aria-pressed="{{i.on}}" style="width: 100%; border: 0; border-bottom: 1px solid #E8E4DA; background: transparent; font: inherit; color: #1E1B16; text-align: left; display: flex; align-items: center; gap: 12px; padding: 7px 0; cursor: pointer">
+<span style="flex: none; box-sizing: border-box; width: 26px; height: 26px; border-radius: 13px; border: 2px solid {{i.ring}}; background: {{i.fill}}; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><sc-if value="{{i.on}}" hint-placeholder-val="{{false}}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></sc-if></span>
+<img src="{{i.img}}" alt="" style="width: 42px; height: 42px; flex: none">
+<span style="flex: 1; display: flex; flex-direction: column"><b style="font-size: 16px; font-weight: 700; text-decoration: {{i.line}}">{{i.name}}</b><span style="font-size: 13px; color: #6B655A">{{i.tip}}</span></span>
+<span style="text-align: right; display: flex; flex-direction: column"><b style="font-size: 16px; font-weight: 700">{{i.qty}}</b><span style="font-size: 13px; color: #6B655A">{{i.price}}</span></span>
+</button>
+</sc-for>
+<p style="margin: 12px 0 0; font-size: 14px; color: #6B655A">家里有，不用买：盐、生抽、冰糖、八角、食用油。</p>
+</div>
+</div>
+<nav aria-label="主导航" style="flex: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 4px 12px 14px; background: #FFFFFF; border-top: 1px solid #E8E4DA"><a href="V1Plan.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; height: 60px; text-decoration: none; font-size: 13px; font-weight: 500; color: #6B655A"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>计划</a><a href="Pick.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; height: 60px; text-decoration: none; font-size: 13px; font-weight: 500; color: #6B655A"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z"/><path d="M5 18a2 2 0 0 1 2-2h12M9 8h6"/></svg>菜单</a><a href="V1Shop.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; height: 60px; text-decoration: none; font-size: 13px; font-weight: 700; color: #C42D16"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16l-1.5 11h-13z"/><path d="M8 9a4 4 0 0 1 8 0"/></svg>买菜</a><a href="Import.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; height: 60px; text-decoration: none; font-size: 13px; font-weight: 500; color: #6B655A"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>收教程</a></nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+state = { got: [0, 1] };
+renderVals() {
+  const got = this.state.got;
+  const items = [
+    ['番茄', '/_blob/c07cf2449f83d3b7506d5350d58c82a2', '6 个', '挑中等大小，约 900g', '¥9.0'], ['土豆', '/_blob/655d25acd87a0be72286dc2b328d348a', '3 个', '拳头大小，约 600g', '¥3.6'],
+    ['青椒', '/_blob/5f51d67bfc4306c2a9b627640dbe0e3a', '4 个', '约 280g', '¥4.2'], ['洋葱', '/_blob/e6df9899a7c031bce84402d04a37f9e0', '1 个', '约 250g', '¥2.0'],
+    ['口蘑', '/_blob/0ff8a4b7c2b83d5c39394c9a4d2ffafd', '1 盒', '250g 装，会剩 50g', '¥7.8'], ['小葱', '/_blob/33a4a00bac342b01b6ce7afa2ab15ed9', '1 把', '约 100g，会剩 40g', '¥2.0'],
+    ['牛腩', '/_blob/7d7aade2a1770bd39fd2af6658dc97b3', '500g', '让摊主切成 3 厘米块', '¥42.0'], ['猪里脊', '/_blob/b2561adfa59440ea56bd6b970aad13b2', '1 盒', '300g 装', '¥12.0'],
+    ['鸡蛋', '/_blob/29b543333706a0761ebddd4baef3da92', '1 盒', '10 枚装，用 6 枚', '¥9.9']
+  ].map((a, n) => { const on = got.includes(n); return { name: a[0], img: a[1], qty: a[2], tip: a[3], price: a[4], on, ring: on ? '#1F7A45' : '#8A8375', fill: on ? '#1F7A45' : 'transparent', line: on ? 'line-through' : 'none', toggle: () => this.setState({ got: on ? got.filter((x) => x !== n) : got.concat(n) }) }; });
+  return { items, done: String(got.length) };
+}
+}
+</script>
+</body>
+</html>

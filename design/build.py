@@ -13,7 +13,7 @@ PLAY='<path d="M8 5l11 7-11 7z" fill="currentColor"/>'
 CHECK='<path d="M5 12l5 5 9-10"/>'
 def tabs(cur):
     o=''
-    for n,f,i in [('计划','Main.dc.html',CAL),('菜单','Pick.dc.html',BOOK),('买菜','Shop.dc.html',BAG),('收教程','Import.dc.html',PLUS)]:
+    for n,f,i in [('计划','V1Plan.dc.html',CAL),('菜单','Pick.dc.html',BOOK),('买菜','V1Shop.dc.html',BAG),('收教程','Import.dc.html',PLUS)]:
         on=n==cur
         o+=f'<a href="{f}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; height: 60px; text-decoration: none; font-size: 13px; font-weight: {700 if on else 500}; color: {"#C42D16" if on else MUTE}">{ic(i)}{n}</a>'
     return f'<nav aria-label="主导航" style="flex: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 4px 12px 14px; background: #FFFFFF; border-top: 1px solid #E8E4DA">{o}</nav>'
@@ -148,14 +148,14 @@ page('Match','食材分配',f'''<div style="background: #FFD23F; padding: 16px 2
 <p style="margin: 0">生鲜能用掉 97%，只剩 40g 小葱和 50g 口蘑。</p></div>
 <div style="padding: 16px 20px; display: flex; flex-direction: column; gap: 12px">
 {rows}<div style="display: flex; align-items: center; gap: 12px; background: #F4F1E9; border-radius: 16px; padding: 8px 12px">{img('egg',40)}<p style="margin: 0; font-size: 14px">鸡蛋买 1 盒 10 枚，用 6 枚。剩 4 枚耐放，记进冰箱，下一轮先用。</p></div>
-</div>''',f'<div style="flex: none; display: flex; padding: 12px 20px 20px; background: #FFFFFF; border-top: 1px solid #E8E4DA">{btn("Main.dc.html","排进 3 天计划")}</div>')
+</div>''',f'<div style="flex: none; display: flex; padding: 12px 20px 20px; background: #FFFFFF; border-top: 1px solid #E8E4DA">{btn("V1Plan.dc.html","排进 3 天计划")}</div>')
 
 # ---------- 计划（首页）
 def day(d,t,why,ds,first=False):
     pics=''.join(f'<a href="Recipe.dc.html" style="flex: 1; display: flex; align-items: center; gap: 8px; min-height: 60px; text-decoration: none; color: #1E1B16; font-weight: 700; font-size: 15px; line-height: 1.25">{img(i,60)}<span>{n}</span></a>' for i,n in ds)
     return f'<section style="background: {"#FFFFFF" if first else "#F4F1E9"}; {"box-shadow: 0 6px 20px rgba(60,40,0,.16);" if first else ""} border-radius: 22px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px"><div style="display: flex; align-items: baseline; gap: 8px"><h2 style="margin: 0; font-size: 18px; font-weight: 900; white-space: nowrap">{d}</h2><span style="font-size: 13px; color: {MUTE}">{t}</span></div><div style="display: flex; gap: 8px">{pics}</div><p style="margin: 0; font-size: 13px; color: #5C564B">{why}</p></section>'
 def at(n,s,x,y,r=0): return img(n,s,f'position: absolute; left: {x}px; top: {y}px; transform: rotate({r}deg)')
-page('Main','本轮计划',f'''<div style="position: relative; height: 316px; background: #FFD23F; overflow: hidden">
+page('V1Plan','本轮计划',f'''<div style="position: relative; height: 316px; background: #FFD23F; overflow: hidden">
 <div style="position: absolute; left: 20px; top: 24px; right: 20px"><h1 style="margin: 0; font-size: 34px; line-height: 1.15; font-weight: 900">买一次菜，<br>正好吃 3 天</h1>
 <div style="margin-top: 12px; display: flex; flex-direction: column"><b style="font-size: 60px; line-height: 1; font-weight: 900; color: #A92410">97%</b><span style="margin-top: 4px; font-size: 14px; font-weight: 500">生鲜会用完</span></div></div>
 {at('scallion',150,222,8,12)}{at('beef',118,176,92,-6)}{at('pepper',112,272,96,8)}{at('onion',88,158,176)}{at('tomato',116,222,164)}{at('potato',92,308,186)}
@@ -167,7 +167,7 @@ page('Main','本轮计划',f'''<div style="position: relative; height: 316px; ba
 </div>''',tabs('计划'))
 
 # ---------- 买菜
-page('Shop','买菜清单',f'''<div style="background: #FFD23F; padding: 24px 20px 18px; display: flex; flex-direction: column; gap: 10px">
+page('V1Shop','买菜清单',f'''<div style="background: #FFD23F; padding: 24px 20px 18px; display: flex; flex-direction: column; gap: 10px">
 <h1 style="margin: 0; font-size: 30px; line-height: 1.15; font-weight: 900">照着买，不用估</h1>
 <div style="display: flex; justify-content: space-between; align-items: baseline"><span>已放进篮子 {{{{done}}}} / 9 样</span><span>共约 <b style="font-size: 22px; font-weight: 900">¥92.5</b></span></div></div>
 <div style="padding: 6px 20px 16px">
@@ -198,12 +198,12 @@ st=[('牛腩冷水下锅，焯 5 分钟，捞出冲净','0:18'),('番茄 3 个�
 steps=''.join(f'<li style="display: flex; align-items: center; gap: 12px; padding: 5px 0; border-bottom: 1px solid #E8E4DA"><b style="flex: none; width: 20px; font-size: 20px; font-weight: 900; color: #C42D16">{n+1}</b><span style="flex: 1; font-size: 15px">{t}</span><button type="button" aria-label="从 {m} 看原视频" style="flex: none; min-height: 44px; border: 0; background: transparent; font: inherit; font-size: 14px; color: #5C564B; display: flex; align-items: center; gap: 4px; padding: 0">{ic(PLAY,16)}{m}</button></li>' for n,(t,m) in enumerate(st))
 chips=''.join(f'<div style="display: flex; flex-direction: column; align-items: center; font-size: 13px">{img(i,42)}<b style="font-weight: 700">{n}</b><span>{q}</span></div>' for i,n,q in [('beef','牛腩','500g'),('tomato','番茄','4 个'),('potato','土豆','1 个'),('onion','洋葱','半个'),('scallion','小葱','10g')])
 page('Recipe','番茄牛腩',f'''<div style="position: relative; height: 220px; background: #A92410; overflow: hidden; color: #FFFFFF">
-<div style="position: absolute; left: 20px; top: 16px">{back("Main.dc.html","返回计划")}</div>
+<div style="position: absolute; left: 20px; top: 16px">{back("V1Plan.dc.html","返回计划")}</div>
 {img('d_niunan',270,'position: absolute; right: -56px; top: -18px','番茄牛腩成品')}
 <div style="position: absolute; left: 20px; bottom: 20px"><h1 style="margin: 0; font-size: 32px; line-height: 1.15; font-weight: 900">番茄<br>牛腩</h1><p style="margin: 6px 0 0; font-size: 14px">2 人份，约 90 分钟</p></div></div>
 <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); padding: 12px 16px; background: #FFD23F">{chips}</div>
 <div style="padding: 12px 20px"><p style="margin: 0; font-size: 14px; color: {MUTE}">点时间，跳到原视频对应的那一段</p>
-<ol style="margin: 0; padding: 0; list-style: none">{steps}</ol></div>''',f'<div style="flex: none; display: flex; padding: 12px 20px 20px; background: #FFFFFF; border-top: 1px solid #E8E4DA">{btn("Main.dc.html","做完了，扣掉这些食材")}</div>')
+<ol style="margin: 0; padding: 0; list-style: none">{steps}</ol></div>''',f'<div style="flex: none; display: flex; padding: 12px 20px 20px; background: #FFFFFF; border-top: 1px solid #E8E4DA">{btn("V1Plan.dc.html","做完了，扣掉这些食材")}</div>')
 
 order=['Import','Pick','Match','Main','Shop','Recipe']
 names=dict(Import='1 收教程',Pick='2 选想吃的（可以点）',Match='3 食材分配',Main='4 三天计划',Shop='5 买菜清单（可以点）',Recipe='6 照着做')
