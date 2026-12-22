@@ -4,7 +4,7 @@
 
 现在处于试市场阶段：只有预览和宣传页，还没有程序代码。
 
-- 宣传页：`promo/index.html`，小红书图：`promo/cards/`
+- 宣传页：`promo/index.html`，小红书图：`promo/cards/`，抖音视频：`promo/video.mp4`（在 `promo/` 里运行 `node render-video.mjs video.mp4` 重新生成，约 1 分半），发布文案：`promo/post-copy.md`
 
 ![新动线](design/preview/flow.png)
 

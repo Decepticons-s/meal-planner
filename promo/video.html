@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><title>抖音竖屏视频</title><link rel="stylesheet" href="phone.css">
+<style>
+/* 1080×1920，用 #帧时间（秒）定位到某一刻，由 render-video.mjs 逐帧截图 */
+body{margin:0;width:1080px;height:1920px;overflow:hidden;position:relative;font-family:"Noto Sans SC","Noto Sans CJK SC","PingFang SC",sans-serif;color:#1E1B16;background:#FFD23F}
+#t{position:absolute;left:80px;top:210px;margin:0;font-size:120px;line-height:1.16;font-weight:900;white-space:nowrap}
+#n{position:absolute;left:84px;top:512px;font-size:36px}
+#v{position:absolute;inset:0}#v .phone{position:absolute;left:260px;top:590px;font-size:28px}
+#v>img{position:absolute}#q{position:absolute;left:84px;top:540px;font-size:52px;line-height:1.55;margin:0}
+.dot{position:absolute;width:110px;height:110px;border-radius:60px;background:rgba(30,27,22,.35);border:6px solid #fff;box-sizing:border-box}
+</style><div id="v"></div><h1 id="t"></h1><div id="n">概念预览，还没上线</div><p id="q"></p><script src="screens.js"></script><script>
+// [开始秒, 标题, 底色, 字色, 手机画面序号或 'a'/'z']
+const S=[[0,'刷到想吃的，<br>明天就能吃上','#FFD23F','#1E1B16','a'],[2.6,'链接丢进来，<br>菜谱就存好了','#fff','#1E1B16',0],[5.4,'想吃哪几顿，<br>点一下','#FFD23F','#1E1B16',1],[8.2,'用量算好，<br>直接付款','#fff','#1E1B16',2],[11.2,'隔天送上门','#A92410','#fff',3],[13.6,'今晚就开饭','#FFD23F','#1E1B16',4],[16,'这样的软件，<br>你会用吗？','#FFD23F','#1E1B16','z']],END=19;
+const $=i=>document.getElementById(i),E=x=>{x=Math.min(1,Math.max(0,x));return 1-Math.pow(1-x,3)};
+const I=(n,s,x,y,r,d)=>[n,s,x,y,r,d];
+const A=[I('scallion',460,230,900,-10,.35),I('chives',460,540,890,10,.45),I('beef',360,390,1040,0,.25),I('bag',900,90,960,0,0),I('d_douya',470,620,640,0,.7),I('tomato',240,60,1560,0,.9),I('egg',200,830,1590,0,1)];
+const Z=[I('d_doufu',620,-110,1010,0,.15),I('d_douya',660,360,1130,0,.3),I('d_jiucaidan',520,660,860,0,.45)];
+let cur=-1;
+window.seek=(t)=>{let k=0;S.forEach((s,i)=>{if(t>=s[0])k=i});const s=S[k],u=t-s[0],end=(S[k+1]||[END])[0]-s[0];
+ if(k!==cur){cur=k;document.body.style.background=s[2];document.body.style.color=s[3];$('t').innerHTML=s[1];$('q').innerHTML=s[4]==='z'?'评论区告诉我：<br>你最常剩下什么菜？':'';
+  $('n').style.top=s[1].includes('<br>')?'512px':'372px';
+  $('v').innerHTML=typeof s[4]==='number'?phone(s[4])+'<div class="dot"></div>':(s[4]==='a'?A:Z).map(a=>`<img src="img/${a[0]}.svg" alt="" style="width:${a[1]}px;left:${a[2]}px;top:${a[3]}px">`).join('')}
+ const e=k?E(u/.4):1;$('t').style.transform=`translateY(${(1-e)*50}px)`;$('t').style.opacity=e;
+ if(s[4]==='z')$('n').style.top='760px';
+ if(typeof s[4]==='number'){const p=$('v').querySelector('.phone'),q=E(u/.55);p.style.transform=`translateY(${(1-q)*500}px)`;
+  p.querySelectorAll('li,.slots i,.saved,.bagpic img').forEach((x,i)=>{const z=E((u-.45-i*.09)/.35);x.style.opacity=z;x.style.translate=`0 ${(1-z)*30}px`});
+  const d=$('v').querySelector('.dot'),b=p.querySelector('.go button').getBoundingClientRect(),z=E((u-end+.75)/.35);d.style.opacity=z;d.style.left=b.left+b.width/2-55+'px';d.style.top=b.top+b.height/2-55+(1-z)*160+'px';d.style.transform=`scale(${u>end-.3?.8:1})`;p.querySelector('.go button').style.filter=u>end-.3?'brightness(.85)':''}
+ else (s[4]==='a'?A:Z).forEach((a,i)=>{const z=k||t>0?E((u-a[5]*(k?1:.5)+(k?0:.6))/.5):1,x=$('v').children[i];x.style.opacity=Math.min(1,z*1.5);x.style.transform=`translateY(${(1-z)*160}px) rotate(${a[4]}deg)`});
+};window.END=END;seek(parseFloat(location.hash.slice(1))||0);
+</script></html>
