@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>我的菜单</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&display=swap">
+<style>
+body{margin:0}
+a{color:#C42D16}a:hover{color:#8F1F0E}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column; background: #FFFFFF; color: #1E1B16; font-family: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 15px; line-height: 1.45">
+<div style="flex: 1; min-height: 0; overflow-y: auto">
+<div style="padding: 24px 20px 12px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: flex-end; justify-content: space-between"><h1 style="margin: 0; font-size: 30px; line-height: 1.15; font-weight: 900">这 3 天想吃什么</h1><span style="font-size: 14px; color: #6B655A">2 人份</span></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{dishes}}" as="d" hint-placeholder-count="6">
+<button type="button" onClick="{{d.toggle}}" aria-pressed="{{d.on}}" style="position: relative; border: 0; border-radius: 20px; padding: 8px; background: {{d.bg}}; font: inherit; color: #1E1B16; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer">
+<img src="{{d.img}}" alt="" style="width: 80px; height: 80px">
+<b style="font-size: 16px; font-weight: 700">{{d.name}}</b><span style="font-size: 13px; color: #5C564B">{{d.src}}</span>
+<sc-if value="{{d.on}}" hint-placeholder-val="{{true}}"><span style="position: absolute; top: 10px; right: 10px; width: 28px; height: 28px; border-radius: 14px; background: #C42D16; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></span></sc-if>
+</button>
+</sc-for>
+</div></div>
+</div>
+<div style="flex: none; background: #1E1B16; color: #FFFFFF; padding: 14px 20px 14px; border-radius: 24px 24px 0 0; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><div style="display: flex; align-items: baseline; gap: 8px"><b style="font-size: 36px; line-height: 1; font-weight: 900; color: #FFD23F">{{rate}}</b><span style="font-size: 14px">的食材会用完</span></div><span style="font-size: 14px; color: #D8D2C4">已选 {{count}} / 6 道</span></div>
+<div style="position: relative; height: 10px; border-radius: 5px; background: #4A453B"><div style="width: {{barw}}; height: 10px; border-radius: 5px; background: #FFD23F"></div><div style="position: absolute; left: 90%; top: -4px; width: 2px; height: 18px; background: #FFFFFF"></div></div>
+<p style="margin: 0; font-size: 14px; min-height: 40px; color: #F1EDE3">{{tip}}</p>
+<div style="display: flex; gap: 10px">
+<sc-if value="{{hasTip}}" hint-placeholder-val="{{true}}"><button type="button" onClick="{{addTip}}" style="flex: 1; min-height: 48px; border: 0; border-radius: 16px; background: #4A453B; color: #FFFFFF; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer">加上它</button></sc-if>
+<a href="Match.dc.html" style="flex: 1; min-height: 48px; border-radius: 16px; background: #FFD23F; color: #1E1B16; display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 16px; font-weight: 700">看食材分配</a></div>
+</div><nav aria-label="主导航" style="flex: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 4px 12px 14px; background: #FFFFFF; border-top: 1px solid #E8E4DA"><a href="Main.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; height: 60px; text-decoration: none; font-size: 13px; font-weight: 500; color: #6B655A"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>计划</a><a href="Pick.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; height: 60px; text-decoration: none; font-size: 13px; font-weight: 700; color: #C42D16"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z"/><path d="M5 18a2 2 0 0 1 2-2h12M9 8h6"/></svg>菜单</a><a href="Shop.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; height: 60px; text-decoration: none; font-size: 13px; font-weight: 500; color: #6B655A"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16l-1.5 11h-13z"/><path d="M8 9a4 4 0 0 1 8 0"/></svg>买菜</a><a href="Import.dc.html" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; height: 60px; text-decoration: none; font-size: 13px; font-weight: 500; color: #6B655A"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>收教程</a></nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+state = { sel: ['niunan', 'fanqiedan', 'rousi'] };
+data() {
+  // need 单位：克。鸡蛋耐放，不计入利用率。
+  return [
+    { id: 'niunan', name: '番茄牛腩', src: '抖音', img: '/_blob/f5d82f7173d8315d8e9182b0e338d062', need: { 番茄: 600, 牛腩: 500, 土豆: 200, 洋葱: 125, 小葱: 10 } },
+    { id: 'rousi', name: '青椒肉丝', src: '小红书', img: '/_blob/846916184cc5faefeca68ae4d6180187', need: { 里脊: 200, 青椒: 210, 小葱: 10 } },
+    { id: 'fanqiedan', name: '番茄炒蛋', src: '自己写的', img: '/_blob/3dc84c29e50eb56c71c591a3933fb0c6', need: { 番茄: 300, 小葱: 15 } },
+    { id: 'yangcongdan', name: '洋葱炒蛋', src: '小红书', img: '/_blob/cc547218f432d3325bb686f285e63de5', need: { 洋葱: 125, 小葱: 10 } },
+    { id: 'tudousi', name: '青椒土豆丝', src: '抖音', img: '/_blob/6a45c1b6ebac7842c6d4bd179402a962', need: { 土豆: 400, 青椒: 70 } },
+    { id: 'koumotang', name: '口蘑里脊汤', src: '抖音', img: '/_blob/b9bc344f3804b3dffb9d31cd02042dff', need: { 口蘑: 200, 里脊: 100, 小葱: 15 } }
+  ];
+}
+calc(sel) {
+  const pack = { 番茄: 150, 牛腩: 500, 土豆: 200, 洋葱: 250, 里脊: 300, 青椒: 70, 小葱: 100, 口蘑: 250 };
+  const used = {};
+  this.data().filter((d) => sel.includes(d.id)).forEach((d) => Object.keys(d.need).forEach((k) => { used[k] = (used[k] || 0) + d.need[k]; }));
+  let u = 0, b = 0; const left = [];
+  Object.keys(used).forEach((k) => { const buy = Math.ceil(used[k] / pack[k]) * pack[k]; u += used[k]; b += buy; if (buy > used[k]) left.push([k, buy - used[k]]); });
+  left.sort((x, y) => y[1] - x[1]);
+  return { rate: b ? u / b : 0, left };
+}
+renderVals() {
+  const sel = this.state.sel, all = this.data(), now = this.calc(sel);
+  const pct = (r) => Math.round(r * 100);
+  const best = sel.length ? all.filter((d) => !sel.includes(d.id)).map((d) => ({ d, r: this.calc(sel.concat(d.id)).rate })).sort((a, b) => b.r - a.r)[0] : null;
+  const good = best && pct(best.r) > pct(now.rate);
+  const left = now.left.slice(0, 2).map((l) => l[0] + ' ' + l[1] + 'g').join('、');
+  let tip = '先选几道想吃的，我来算食材怎么搭。';
+  if (sel.length) tip = left ? '会剩' + left + '。' + (good ? '再加「' + best.d.name + '」，能用到 ' + pct(best.r) + '%。' : '已经搭得很好了。') : '一点不剩。';
+  return {
+    dishes: all.map((d) => { const on = sel.includes(d.id); return { ...d, on, bg: on ? '#FFD23F' : '#F4F1E9', toggle: () => this.setState({ sel: on ? sel.filter((x) => x !== d.id) : sel.concat(d.id) }) }; }),
+    rate: pct(now.rate) + '%', barw: pct(now.rate) + '%', count: String(sel.length), tip, hasTip: !!good,
+    addTip: () => best && this.setState({ sel: sel.concat(best.d.id) })
+  };
+}
+}
+</script>
+</body>
+</html>

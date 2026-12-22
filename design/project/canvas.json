@@ -1,0 +1,86 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-22T08:51:04Z"
+ },
+ "title": "买菜刚刚好 · 预览图",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Import.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "1 收教程",
+   "radius": 36,
+   "is_interactive": true
+  },
+  "Pick.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "2 选想吃的（可以点）",
+   "radius": 36,
+   "is_interactive": true
+  },
+  "Match.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "3 食材分配",
+   "radius": 36,
+   "is_interactive": true
+  },
+  "Main.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "4 三天计划",
+   "radius": 36,
+   "is_interactive": true
+  },
+  "Shop.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "5 买菜清单（可以点）",
+   "radius": 36,
+   "is_interactive": true
+  },
+  "Recipe.dc.html": {
+   "x": 2350,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "6 照着做",
+   "radius": 36,
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Import.dc.html",
+  "Pick.dc.html",
+  "Match.dc.html",
+  "Shop.dc.html",
+  "Recipe.dc.html"
+ ],
+ "notes": {
+  "t1": {
+   "x": 0,
+   "y": -300,
+   "text": "从刷到教程，到 3 天刚好吃完",
+   "kind": "title1",
+   "maxW": 2740
+  }
+ },
+ "designSystems": []
+}
