@@ -45,3 +45,5 @@ spr=strip('#FFFFFF','#CFC5A8',28,4);chv=strip('#46A85A','#1F6E38',20,4.5)
 dish('d_doufu','#E8963A',[(egg,7),(tofu,7),(meat,6),(ring,10)],17,'#3A3733','#23211E')
 dish('d_douya','#D9CDA8',[(spr,18),(meat,7),(chv,12),(spr,6)],19)
 dish('d_jiucaidan','#E2B53C',[(egg,10),(chv,20),(egg,3)],23)
+# 宣传页用到的
+w('bag','<path d="M22 46h76l6 66H16z" fill="#C98F4E"/><path d="M78 46h20l6 66H84z" fill="#A9733A"/><path d="M22 46h76l1 9H21z" fill="#E0AC6C"/><path d="M44 58c0 20 32 20 32 0" fill="none" stroke="#7A4F22" stroke-width="4" stroke-linecap="round"/><circle cx="52" cy="92" r="11" fill="#E0391F"/><path d="M47 92l4 4 7-8" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')

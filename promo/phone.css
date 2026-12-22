@@ -1,0 +1,18 @@
+.phone{width:20em;height:41em;box-sizing:border-box;border:.6em solid #1E1B16;border-radius:3em;background:#fff;color:#1E1B16;overflow:hidden;display:flex;flex-direction:column;line-height:1.4;box-shadow:0 1.6em 3em rgba(90,55,0,.3)}
+.phone *{box-sizing:border-box;margin:0;padding:0}
+.scr{flex:1;min-height:0;overflow:hidden}
+.phone header{background:#FFD23F;padding:1.9em 1.2em 1.1em;position:relative}
+.phone h3{font-size:1.4em;font-weight:900;line-height:1.25}.phone header p{margin-top:.2em}
+.link{margin-top:.8em;background:#fff;border-radius:.9em;padding:.8em 1em;white-space:nowrap;overflow:hidden}
+.phone header:has(.link){padding-bottom:4.2em}
+.saved{text-align:center;margin-top:-3.8em;position:relative}.saved h4{font-size:1.35em;font-weight:900}.saved p{color:#A92410;font-weight:700}
+.phone ul,.phone ol{list-style:none;padding:.3em 1.2em}
+.phone li{display:flex;align-items:center;gap:.7em;padding:.5em 0;border-bottom:1px solid #E8E4DA}.phone li img{flex:none}
+.phone li span{flex:1;display:flex;flex-direction:column}.phone small{font-size:.87em;color:#6B655A}.phone em{font-style:normal;color:#A92410;font-weight:700}
+.phone b,.phone strong{font-weight:700}.pick strong{width:1.6em;height:1.6em;border-radius:1em;background:#C42D16;color:#fff;display:grid;place-items:center;font-size:.95em}.pick strong:empty{background:none;border:2px solid #8A8375}
+.slots{display:flex;margin-top:.7em}.slots i{flex:1;font-style:normal;font-weight:700;display:flex;flex-direction:column;align-items:center}
+.phone .door{height:27em;overflow:hidden}.bagpic{position:absolute;left:0;right:0;bottom:0;height:19em}.bagpic img{position:absolute}
+.bagpic .e{left:2.4em;bottom:-.8em}.bagpic .a{left:3em;bottom:6.2em;transform:rotate(-8deg)}.bagpic .b{left:8.4em;bottom:6em;transform:rotate(10deg)}.bagpic .c{left:6.4em;bottom:6.3em}.bagpic .d{left:14.4em;bottom:.6em}
+.phone .cook{height:14em;overflow:hidden}.cook img{position:absolute;right:-2.4em;bottom:-3.6em}
+.phone ol{counter-reset:n}.phone ol li{counter-increment:n;padding:.7em 0}.phone ol li::before{content:counter(n);font-weight:900;font-size:1.15em;color:#C42D16;width:1em}
+.go{padding:.8em 1.2em 1.4em}.go button{width:100%;min-height:3.2em;border:0;border-radius:1em;background:#C42D16;color:#fff;font:inherit;font-weight:700;font-size:1.05em;cursor:pointer}
