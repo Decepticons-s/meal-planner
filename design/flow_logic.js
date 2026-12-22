@@ -1,6 +1,6 @@
 state = { tab: '__STEP__' === 'menu' ? 'menu' : 'round', step: '__STEP__' === 'menu' ? 'pick' : '__STEP__', sel: ['doufu', 'douya', 'jiucaidan'].slice(0, __N__), got: [], day: 0 };
 data() {
-  // 1 人份。规格：牛肉、里脊按用户平时买的，韭菜按公开报道，其余为估算。need 单位：克；rank 越小越不耐放，越先做；warn 表示用量是估的。
+  // 1 人份。规格：牛肉、里脊按用户平时买的，其余按订单截图，韭菜和小葱是估算。need 单位：克；rank 越小越不耐放，越先做；warn 表示用量是估的。
   return [
     { id: 'doufu', name: '牛肉豆腐抱蛋', src: '抖音 小银子厨房日记', warn: true, rank: 2, min: 15, egg: 2, img: '@d_doufu@', need: { 牛肉: 160, 嫩豆腐: 350, 小葱: 10 }, steps: ['牛肉切片，加酱油、蚝油、胡椒粉、淀粉和油抓匀', '嫩豆腐倒进锅里，用铲子切成小块', '淋 1 勺油泼辣子，铺上牛肉', '盖盖，中火焖 4 分钟', '淋 2 个鸡蛋的蛋液，盖盖焖熟，撒葱花'] },
     { id: 'douya', name: '牛肉韭菜豆芽', src: '抖音 钱饱饱（低卡版）', warn: true, rank: 1, min: 20, egg: 0, img: '@d_douya@', need: { 牛肉: 160, 韭菜: 150, 豆芽: 300 }, steps: ['牛肉切粒，加小苏打、淀粉和一点水，抓到没有水分', '韭菜切段，小米椒和蒜切碎', '锅里放 3 到 5 克油，牛肉炒到八分熟，马上盛出', '炒香小米椒和蒜，下豆芽、韭菜，大火快炒', '牛肉回锅，加酱油和酱料炒匀'] },
@@ -11,13 +11,14 @@ data() {
   ];
 }
 goods() {
-  return { 牛肉: [160, '盒', '@beef@'], 嫩豆腐: [350, '盒', '@tofu@'], 韭菜: [300, '把', '@chives@'], 豆芽: [300, '袋', '@sprouts@'], 小葱: [50, '小把', '@scallion@'], 番茄: [150, '个', '@tomato@'], 里脊: [300, '盒', '@pork@'], 青椒: [70, '个', '@pepper@'], 土豆: [200, '个', '@potato@'] };
+  // 规格来自 data/pack-specs.json；最后一项 true 表示耐放，剩下的进库存，不计入利用率
+  return { 牛肉: [160, '盒', '@beef@'], 嫩豆腐: [350, '盒', '@tofu@'], 韭菜: [300, '把', '@chives@'], 豆芽: [300, '袋', '@sprouts@'], 小葱: [50, '小把', '@scallion@'], 番茄: [500, '盒', '@tomato@'], 里脊: [300, '盒', '@pork@'], 青椒: [500, '袋', '@pepper@'], 土豆: [500, '份', '@potato@', true] };
 }
 calc(sel) {
   const g = this.goods(), used = {};
   this.data().filter((d) => sel.includes(d.id)).forEach((d) => Object.keys(d.need).forEach((k) => { used[k] = (used[k] || 0) + d.need[k]; }));
   let u = 0, b = 0; const left = [];
-  Object.keys(used).forEach((k) => { const buy = Math.ceil(used[k] / g[k][0]) * g[k][0]; u += used[k]; b += buy; if (buy > used[k]) left.push([k, buy - used[k]]); });
+  Object.keys(used).forEach((k) => { if (g[k][3]) return; const buy = Math.ceil(used[k] / g[k][0]) * g[k][0]; u += used[k]; b += buy; if (buy > used[k]) left.push([k, buy - used[k]]); });
   left.sort((x, y) => y[1] - x[1]);
   return { pct: b ? Math.round(u / b * 100) : 0, left, used };
 }
