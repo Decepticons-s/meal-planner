@@ -15,13 +15,14 @@ body{margin:0;background:#FFD23F;color:#1E1B16;font:17px/1.6 "Noto Sans SC","Pin
 .band{padding:clamp(40px,6vw,88px) max(5vw,18px)}.in{max-width:1120px;margin:auto}
 h1,h2{margin:0;font-weight:900;line-height:1.15;text-wrap:balance}h1{font-size:clamp(36px,6vw,64px)}h2{font-size:clamp(28px,4vw,44px)}
 p{margin:0}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px max(5vw,18px) 0}.top>*{max-width:1120px}.top b{font-size:20px;font-weight:900}.top span{font-size:14px;border:1.5px solid #1E1B16;border-radius:20px;padding:3px 12px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px max(5vw,18px,50% - 560px) 0}.top b{font-size:20px;font-weight:900}.top span{font-size:14px;border:1.5px solid #1E1B16;border-radius:20px;padding:3px 12px}
 .hero{padding-top:28px;overflow:hidden}
 .hero .in{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:20px clamp(24px,6vw,96px);align-items:center}
 .lead{margin-top:16px;font-size:18px;max-width:26em}
 .steps{grid-column:1;display:grid;gap:4px;margin:0;padding:0;list-style:none;align-self:start}
 .steps button{width:100%;min-height:52px;border:0;border-radius:16px;background:none;font:inherit;color:inherit;text-align:left;display:flex;align-items:center;gap:14px;padding:8px 16px;cursor:pointer}
 .steps b{flex:none;width:3.2em;font-weight:900}.steps [aria-current=step]{background:#C42D16;color:#fff}
+.now{display:none}
 button:focus-visible{outline:3px solid #1E1B16;outline-offset:2px}
 .stage{grid-column:2;grid-row:1/3;position:relative;font-size:15px;width:300px;justify-self:center}
 .white{background:#fff}.red{background:#A92410;color:#fff}
@@ -29,10 +30,10 @@ button:focus-visible{outline:3px solid #1E1B16;outline-offset:2px}
 .white p.s{margin-top:14px;max-width:26em}
 .bar{display:flex;height:76px;border-radius:18px;overflow:hidden;font-weight:700;font-size:15px}
 .bar div{display:flex;flex-direction:column;justify-content:center;align-items:center;line-height:1.3;text-align:center;padding:0 4px}
-.g{background:#1F7A45;color:#fff}.o{background:#C42D16;color:#fff}.y{background:#FFD23F}.x{border:2px dashed #8A8375;border-radius:0 18px 18px 0;color:#5C564B}
-.fig{display:grid;gap:22px}.fig h3{margin:0 0 8px;font-size:18px;display:flex;align-items:center;gap:10px}.fig h3 img{width:52px;height:52px}
-.end .in{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:32px;align-items:center}.end p{margin-top:16px;max-width:30em}.end img{width:260px;margin-bottom:-20px}
-@media(max-width:700px){.hero .in,.two,.end .in{grid-template-columns:minmax(0,1fr)}.stage,.steps{grid-column:1;grid-row:auto}.steps{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.steps button{justify-content:center;padding:6px 0;font-size:15px}.steps b{width:auto}.steps span{display:none}.end img{display:none}}
+.g{background:#1F7A45;color:#fff}.o{background:#C42D16;color:#fff}.n{background:#2C4A6B;color:#fff}.x{border:2px dashed #8A8375;border-radius:0 18px 18px 0;color:#5C564B}
+.fig{display:grid;gap:22px}.left{order:-1}.fig h3{margin:0 0 8px;font-size:18px;display:flex;align-items:center;gap:10px}.fig h3 img{width:52px;height:52px}
+.end .in{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:32px;align-items:center}.end h2 span{display:inline-block}.end p{margin-top:16px;max-width:30em}.end img{width:260px;margin-bottom:-20px}
+@media(max-width:700px){.hero .in,.two,.end .in{grid-template-columns:minmax(0,1fr)}.stage,.steps{grid-column:1;grid-row:auto}.left{order:0}.stage{width:auto;font-size:min(15px,(100vw - 36px)/20)}.steps{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.steps button{justify-content:center;padding:6px 0;font-size:15px;background:#FFE88F}.now{display:block;text-align:center;margin-top:-8px}.steps b{width:auto}.steps span{display:none}.end img{display:none}}
 </style>
 </head>
 <body>
@@ -40,6 +41,7 @@ button:focus-visible{outline:3px solid #1E1B16;outline-offset:2px}
 <section class="band hero"><div class="in">
   <div><h1>刷到想吃的，<br>明天就能吃上</h1><p class="lead">看到做饭教程，把链接丢进来。菜谱帮你存好，用量帮你算好，菜隔天送上门。</p></div>
   <ol class="steps" id="steps"></ol>
+  <p class="now" id="now"></p>
   <div class="stage" id="stage" aria-live="polite"></div>
 </div></section>
 <section class="band white"><div class="in two">
@@ -47,23 +49,23 @@ button:focus-visible{outline:3px solid #1E1B16;outline-offset:2px}
   <div class="fig"><div><h3><img src="img/pepper.svg" alt="">一袋螺丝椒 500g</h3><div class="bar"><div class="g" style="width:28%">140g<br>一顿</div><div class="x" style="flex:1">剩 360g</div></div></div></div>
 </div></section>
 <section class="band" style="background:#FFD23F"><div class="in two">
-  <div class="fig">
-    <div><h3><img src="img/chives.svg" alt="">一把韭菜 300g</h3><div class="bar"><div class="o" style="width:50%">牛肉韭菜豆芽<br>150g</div><div class="g" style="width:50%">韭菜炒蛋<br>150g</div></div></div>
-    <div><h3><img src="img/beef.svg" alt="">两盒牛肉 320g</h3><div class="bar"><div class="o" style="width:50%">牛肉韭菜豆芽<br>160g</div><div class="g" style="width:50%">牛肉豆腐抱蛋<br>160g</div></div></div>
-  </div>
   <div><h2>选菜的时候，<br>就把剩菜安排好</h2><p class="lead">它会推荐能用掉剩料的那道菜，不耐放的先做。真有剩的也替你记着，下一次先用。</p></div>
+  <div class="fig left">
+    <div><h3><img src="img/chives.svg" alt="">一把韭菜 300g</h3><div class="bar"><div class="o" style="width:50%">牛肉韭菜豆芽<br>150g</div><div class="g" style="width:50%">韭菜炒蛋<br>150g</div></div></div>
+    <div><h3><img src="img/beef.svg" alt="">两盒牛肉 320g</h3><div class="bar"><div class="o" style="width:50%">牛肉韭菜豆芽<br>160g</div><div class="n" style="width:50%">牛肉豆腐抱蛋<br>160g</div></div></div>
+  </div>
 </div></section>
 <section class="band red end"><div class="in">
-  <div><h2>从想吃到吃到，只隔一天</h2><p>这是概念预览，应用还没上线，付款和配送也还没有接通。画面里的菜谱、用量和价格都是示例。</p></div>
+  <div><h2><span>从想吃到吃到，</span><span>只隔一天</span></h2><p>这是概念预览，应用还没上线，付款和配送也还没有接通。画面里的菜谱、用量和价格都是示例。</p></div>
   <img src="img/bag.svg" alt="">
 </div></section>
 <script src="screens.js"></script>
 <script>
 {
-  const steps = document.getElementById('steps'), stage = document.getElementById('stage');
+  const steps = document.getElementById('steps'), stage = document.getElementById('stage'), now = document.getElementById('now');
   steps.innerHTML = SCREENS.map((s, i) => `<li><button type="button" id="step-${i + 1}"><b>${s.step}</b><span>${s.line}</span></button></li>`).join('');
   let at = 0;
-  const show = (i) => { at = i; stage.innerHTML = phone(i); steps.querySelectorAll('button').forEach((b, n) => n === i ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')); };
+  const show = (i) => { at = i; stage.innerHTML = phone(i); now.textContent = SCREENS[i].line; steps.querySelectorAll('button').forEach((b, n) => n === i ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')); };
   steps.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) show([...steps.querySelectorAll('button')].indexOf(b)); });
   stage.addEventListener('click', (e) => { if (e.target.closest('[data-next]')) { show((at + 1) % SCREENS.length); stage.querySelector('[data-next]').focus({ preventScroll: true }); } });
   show(0);
