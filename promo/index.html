@@ -32,7 +32,7 @@ button:focus-visible{outline:3px solid #1E1B16;outline-offset:2px}
 .bar div{display:flex;flex-direction:column;justify-content:center;align-items:center;line-height:1.3;text-align:center;padding:0 4px}
 .g{background:#1F7A45;color:#fff}.o{background:#C42D16;color:#fff}.n{background:#2C4A6B;color:#fff}.x{border:2px dashed #8A8375;border-radius:0 18px 18px 0;color:#5C564B}
 .fig{display:grid;gap:22px}.left{order:-1}.fig h3{margin:0 0 8px;font-size:18px;display:flex;align-items:center;gap:10px}.fig h3 img{width:52px;height:52px}
-.end .in{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:32px;align-items:center}.end h2 span{display:inline-block}.end p{margin-top:16px;max-width:30em}.end img{width:260px;margin-bottom:-20px}
+.end .in{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:32px;align-items:center}.end h2 span{display:inline-block}.end p{margin-top:16px;max-width:30em}.wx{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:24px}.wx strong{font-size:20px;font-weight:900;user-select:all;-webkit-user-select:all}.wx button{min-height:52px;min-width:calc(5em + 48px);padding:0 24px;border:0;border-radius:16px;background:#FFD23F;color:#1E1B16;font:inherit;font-weight:700;cursor:pointer}.wx button:focus-visible{outline-color:#fff}.end .note{font-size:15px;margin-top:24px}.end img{width:260px;margin-bottom:-20px}
 @media(max-width:700px){.hero .in,.two,.end .in{grid-template-columns:minmax(0,1fr)}.stage,.steps{grid-column:1;grid-row:auto}.left{order:0}.stage{width:auto;font-size:min(15px,(100vw - 36px)/20)}.steps{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.steps button{justify-content:center;padding:6px 0;font-size:15px;background:#FFE88F}.now{display:block;text-align:center;margin-top:-8px}.steps b{width:auto}.steps span{display:none}.end img{display:none}}
 </style>
 </head>
@@ -56,7 +56,9 @@ button:focus-visible{outline:3px solid #1E1B16;outline-offset:2px}
   </div>
 </div></section>
 <section class="band red end"><div class="in">
-  <div><h2><span>从想吃到吃到，</span><span>只隔一天</span></h2><p>这是概念预览，应用还没上线，付款和配送也还没有接通。画面里的菜谱、用量和价格都是示例。</p></div>
+  <div><h2><span>从想吃到吃到，</span><span>只隔一天</span></h2><p>想用的话，加我微信，备注“买菜”。也告诉我，你愿不愿意在这里付钱买菜。</p>
+    <div class="wx"><span>微信号 <strong id="wx">soranxai</strong></span><button type="button" id="copy" aria-live="polite">复制微信号</button></div>
+    <p class="note">这是概念预览，应用还没上线，付款和配送也还没有接通。画面里的菜谱、用量和价格都是示例。</p></div>
   <img src="img/bag.svg" alt="">
 </div></section>
 <script src="screens.js"></script>
@@ -69,6 +71,18 @@ button:focus-visible{outline:3px solid #1E1B16;outline-offset:2px}
   steps.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) show([...steps.querySelectorAll('button')].indexOf(b)); });
   stage.addEventListener('click', (e) => { if (e.target.closest('[data-next]')) { show((at + 1) % SCREENS.length); stage.querySelector('[data-next]').focus({ preventScroll: true }); } });
   show(0);
+  const wx = document.getElementById('wx'), copy = document.getElementById('copy');
+  let timer;
+  copy.addEventListener('click', async () => {
+    let ok = false;
+    try { await navigator.clipboard.writeText(wx.textContent); ok = true; } catch {
+      // 微信内置浏览器或非 https 页面可能不给剪贴板权限，改用选中再复制；仍失败就留着选中状态
+      getSelection().selectAllChildren(wx);
+      try { ok = document.execCommand('copy'); } catch {}
+    }
+    copy.textContent = ok ? '已复制' : '请长按复制';
+    clearTimeout(timer); timer = setTimeout(() => { copy.textContent = '复制微信号'; }, 3000);
+  });
 }
 </script>
 </body>
